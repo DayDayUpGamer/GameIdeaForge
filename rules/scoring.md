@@ -4,6 +4,16 @@ Use when `Evaluate = true` or `Compare = true`, unless the user does not want sc
 
 Do not collapse document completion, design maturity, and gameplay potential into one number.
 
+## Pre-visual scoring snapshot
+
+**Freeze scoring inputs before visual generation.**
+
+Collection Completeness, Design Maturity, Core Gameplay Potential, and Prototype Readiness must be calculated from the normalized text/design state before ImageGen output is considered.
+
+Generated images cannot increase or decrease these scores merely because they look clearer, more polished, or more complete.
+
+Re-score only when the formal design itself changes, for example after an explicitly authorized `ADOPTED_AI_CHANGE` is incorporated. Image-only incidental details never affect scoring.
+
 ## Status values
 
 - `1` = clear/resolved/supportable
@@ -21,7 +31,7 @@ Answers:
 
 ### Field denominator
 
-- Default schema: all 12 default fields are collection-required; an explicitly justified `N/A` counts as complete (`1`).
+- Default schema: all 12 canonical default fields are collection-required; an explicitly justified `N/A` counts as complete (`1`).
 - Custom schema: use fields marked required. If required/optional status is not declared, treat listed fields as required for collection completeness.
 - Optional custom fields do not enter the denominator unless the user requests otherwise.
 
@@ -38,7 +48,7 @@ Formula:
 
 Round to nearest whole percent.
 
-This score says nothing about fun, originality, marketability, or prototype readiness.
+This score says nothing about fun, originality, marketability, prototype readiness, or visual polish.
 
 ## B. Design Maturity
 
@@ -63,8 +73,10 @@ Answers:
 
 ### Presentation/readability — 10
 
-- theme/art direction when relevant: 4
-- gameplay-preview clarity: 6
+Score only the **textual/design specification**, not generated pixels:
+
+- theme/art-direction specification when relevant: 4
+- textual gameplay-preview / visual-spec clarity: 6
 
 ### Product/context — 10
 
@@ -111,6 +123,6 @@ Include 1-3 evidence bullets. Never label this `market potential`.
 
 ## D. Confidence
 
-When scoring is shown, include `评估置信度：低 / 中 / 高`.
+When scoring is shown, include `评估置信度：低 / 中 / 高` or the localized equivalent.
 
 Lower confidence for sparse, contradictory, speculative, poorly attributable, or mixed-idea sources.

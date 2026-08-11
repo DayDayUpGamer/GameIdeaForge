@@ -7,6 +7,7 @@ Normalize internally before rendering. Do not expose as JSON unless requested.
 ```text
 IdeaCollection
 ├── CollectionContext
+├── RunId
 └── Ideas[]
     ├── IdeaId
     ├── IdeaName
@@ -34,6 +35,16 @@ IdeaCollection
     ├── PVPData
     ├── PVEData
     ├── FusionData
+    ├── VisualIntent
+    │   ├── VisualMode: AUTO | EXPLICIT | OFF
+    │   ├── NeedGameplayPreviewImage
+    │   ├── NeedArtThemeImage
+    │   ├── NeedPitchPack
+    │   └── NeedReferenceResearch
+    ├── GameplayViewSpec
+    ├── ArtDirectionSpecs[]
+    ├── VisualAssets[]
+    ├── ScoringSnapshot (pre-visual, when evaluation is active)
     ├── Risks[]
     ├── Explorations[]
     ├── Conflicts[]
@@ -41,6 +52,8 @@ IdeaCollection
     ├── AdoptedChanges[]
     └── EvidenceRefs[]
 ```
+
+`RunId` is task-local and prevents output collisions. Prefer a timestamp/unique suffix supplied by the runtime; if unavailable, choose a collision-safe local identifier.
 
 ## Claim record
 
@@ -51,6 +64,29 @@ value: <normalized claim>
 status: SOURCE_FACT | RESOLVED_DECISION | DERIVED_SUMMARY | EXPLORATION | CONFLICT | MISSING | AI_SUGGESTION | ADOPTED_AI_CHANGE
 evidence: <source/section/version reference if available>
 ```
+
+## Visual asset record
+
+Follow `rules/visual-status.md` and `rules/visual-provenance.md`.
+
+```text
+VisualAssetId: <IdeaId>-VIS-GAMEPLAY-001 | <IdeaId>-VIS-ART-001 | ...
+kind: GAMEPLAY_PREVIEW | ART_THEME | EXTERNAL_REFERENCE
+generation_status: GENERATED_BY_IMAGEGEN | PROMPT_READY | INSUFFICIENT_INFORMATION | ELIGIBLE_NOT_GENERATED | REFERENCE_ONLY
+design_basis: CONFIRMED | ADOPTED_AI_CHANGE | MIXED | EXPLORATORY_AI
+visual_styling_basis: CONFIRMED | EXPLORATORY_AI
+validation_status: PASS | NEEDS_REVISION | NOT_VALIDATED | NOT_APPLICABLE
+reference_status: NONE | USER_PROVIDED_REFERENCE | EXTERNAL_REFERENCE_ONLY | REUSE_RIGHTS_VERIFIED
+failure_reason: IMAGEGEN_UNAVAILABLE | IMAGEGEN_FAILED | BUDGET_EXHAUSTED | GATE_FAILED | USER_DISABLED | NONE
+source_refs: [...]
+renderer: IMAGEGEN | EXTERNAL_REFERENCE | NONE
+prompt_or_query: ...
+output_ref: <returned asset or collision-safe workspace path>
+remaining_visual_issues: [...]
+scoring_snapshot_ref: <pre-visual normalized design snapshot when evaluation is active>
+```
+
+Generated pixels are not a new claim source unless the user explicitly adopts a visual-only detail.
 
 ## Normalization rules
 
@@ -76,24 +112,16 @@ Feedback is an observable consequence; information signals are feedback/state th
 
 ### Decisions
 
-A meaningful decision needs materially different choices, targets, timing, tradeoffs, or strategies.
-
-### CoreLoop
-
-Build only supported links. Partial loops are acceptable.
-
-### GoalOrEndCondition
-
-May be win/loss, session objective, sandbox goal, narrative objective, score target, survival objective, or prototype test objective.
+A meaningful decision needs materially different choices, targets, timing, tradeoffs, or information-based responses.
 
 ### GameplayPreview
 
-Use only supported actions/consequences. Stop at `⚠ 待补充` when escalation/outcome is unknown.
+May remain partial. Never invent an ending just to complete the sequence.
 
-### MissingFields
+### Visual specs
 
-Genre convention is not evidence. Missing means the active schema/review needs information the source does not support.
+Visual specs may include constrained composition assumptions required for rendering, but these assumptions must be labeled as visual styling/exploration and may not silently become active game rules.
 
-### AdoptedChanges
+### EvidenceRefs
 
-Populate only when `Adopt = true`. Each adopted change should identify the change and its purpose sufficiently for the final `本版AI修改` note.
+Use especially for long, multi-file, or revision-heavy sources. Evidence references may point to source document/section/version and, for explicitly adopted image-only details, to a `VisualAssetId` plus the user's adoption statement.

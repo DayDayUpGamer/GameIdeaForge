@@ -42,3 +42,9 @@
 - Hidden state：英雄真实位置。
 - Inferred information：根据弹道推测的位置。
 - Counterplay：误导存在；其他反制方式信息不足。
+
+
+## Auto Visual
+
+- Gameplay Preview: `Insufficient Information / 信息不足` — 当前缺少屏幕方向/视角/战场布局等关键画面约束，未调用 `$imagegen`，也未自动补造这些规则。
+- Art / Theme: 未生成 — 正式美术主题尚未确认/Adopt。
