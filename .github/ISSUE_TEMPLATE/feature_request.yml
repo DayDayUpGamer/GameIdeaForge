@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a generic improvement to the Skill or repository tooling.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What reusable game-idea collection problem is not handled well today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: generic
+    attributes:
+      label: Why this belongs in the generic Skill
+      description: Explain why this is not specific to one company, publisher, project, or game.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Suggested acceptance invariant
+      description: Describe a testable behavior that should be true after the change.
