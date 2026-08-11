@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DayDayUpGamer/GameIdeaForge/schemas/delivery-metadata.schema.json",
+  "title": "Game Idea Forge Delivery Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generator", "run_id", "export", "artifacts", "ideas"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill", "version"],
+      "properties": {
+        "skill": {"const": "game-idea-forge"},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"}
+      }
+    },
+    "run_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_format", "delivered_formats"],
+      "properties": {
+        "requested_format": {"enum": ["MARKDOWN_PACKAGE", "DOCX", "MARKDOWN_AND_DOCX"]},
+        "delivered_formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["MARKDOWN_PACKAGE", "DOCX"]},
+          "maxItems": 2
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["markdown", "docx"],
+      "properties": {
+        "markdown": {"$ref": "#/$defs/markdownArtifact"},
+        "docx": {"$ref": "#/$defs/docxArtifact"}
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/idea"}
+    },
+    "extensions": {"type": "object"}
+  },
+  "$defs": {
+    "markdownArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["READY", "NOT_REQUESTED", "FAILED", "UNAVAILABLE"]},
+        "file": {"type": ["string", "null"]},
+        "error": {"type": ["string", "null"]}
+      }
+    },
+    "docxArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["READY", "NOT_REQUESTED", "FAILED", "UNAVAILABLE"]},
+        "file": {"type": ["string", "null"]},
+        "qa_status": {"enum": ["PASS", "FAIL", "NOT_RUN", null]},
+        "qa_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "error": {"type": ["string", "null"]}
+      }
+    },
+    "idea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idea_id", "name", "design_status", "visual_assets"],
+      "properties": {
+        "idea_id": {"type": "string", "minLength": 1},
+        "name": {"type": ["string", "null"]},
+        "design_status": {"enum": ["SOURCE_CONFIRMED", "AI_DESIGN_PROPOSAL", "CONFIRMED_AI_PROPOSAL", "MIXED"]},
+        "visual_assets": {"type": "array", "items": {"$ref": "#/$defs/visualAsset"}},
+        "extensions": {"type": "object"}
+      }
+    },
+    "visualAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "file", "generation_status", "validation_status", "validated_sha256", "delivery_status", "reference_status", "rights_basis", "source_url", "license"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "file": {"type": ["string", "null"]},
+        "generation_status": {"type": "string", "minLength": 1},
+        "validation_status": {"enum": ["PASS", "NEEDS_REVISION", "NOT_VALIDATED", "N/A"]},
+        "validated_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "delivery_status": {"enum": ["PACKAGED", "NOT_MATERIALIZED", "STATUS_ONLY"]},
+        "reference_status": {"enum": ["ORIGINAL_GENERATED", "EXTERNAL_REFERENCE_ONLY", "REUSE_RIGHTS_VERIFIED", "NONE"]},
+        "rights_basis": {"enum": ["USER_AUTHORIZED", "LICENSE_VERIFIED", "PUBLIC_DOMAIN", "OWNED_ASSET", null]},
+        "source_url": {"type": ["string", "null"]},
+        "license": {"type": ["string", "null"]},
+        "extensions": {"type": "object"}
+      }
+    }
+  }
+}

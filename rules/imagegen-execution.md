@@ -1,6 +1,6 @@
 # Codex ImageGen Execution
 
-Game Idea Forge v1.7 uses Codex's built-in `$imagegen` Skill as the canonical renderer for original concept images.
+Game Idea Forge uses Codex's built-in `$imagegen` Skill as the canonical renderer for original concept images.
 
 ## Dependency preflight
 

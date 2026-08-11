@@ -6,13 +6,14 @@ The goal is to communicate a visual/theme direction, not to prove market demand.
 
 Generate one art/theme image automatically only when:
 
-- the formal `art_theme` field contains a source-supported or explicitly adopted theme;
+- the formal `art_theme` field contains a source-supported/adopted theme **or a coherent Author-mode `AI_AUTHORED_PROPOSAL` theme**;
+- Author-mode themes are labeled exploratory until confirmed/adopted;
 - the art/theme gate passes;
 - task-intent and collection budget policy allow rendering.
 
 For multi-idea AUTO collections, art/theme visuals are normally eligibility-only and are not generated in bulk.
 
-Do not auto-generate an unadopted AI-proposed theme during plain normalization.
+Do not auto-generate an AI-proposed theme during plain Normalize-only. When `Author=true`, an authored theme may render as exploratory art under AUTO policy; optional Suggest-only themes remain unadopted exploratory directions.
 
 ## Explicit visual exploration
 

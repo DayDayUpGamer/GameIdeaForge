@@ -12,7 +12,7 @@ Collection Completeness, Design Maturity, Core Gameplay Potential, and Prototype
 
 Generated images cannot increase or decrease these scores merely because they look clearer, more polished, or more complete.
 
-Re-score only when the formal design itself changes, for example after an explicitly authorized `ADOPTED_AI_CHANGE` is incorporated. Image-only incidental details never affect scoring.
+Re-score only when the formal design specification changes, for example after an explicitly authorized `ADOPTED_AI_CHANGE`. Confirming unchanged `AI_AUTHORED_PROPOSAL` content as `CONFIRMED_AI_PROPOSAL` changes provenance/approval state but does not by itself change the design scores. Image-only incidental details never affect scoring.
 
 ## Status values
 
@@ -38,9 +38,10 @@ Answers:
 ### Field status
 
 - supported/resolved/authorized adopted content -> `1`
+- concrete `AI_AUTHORED_PROPOSAL` or `CONFIRMED_AI_PROPOSAL` content -> `1` for **document completion**; provenance/confirmation is tracked separately
 - explicit justified N/A -> `1`
-- partial/exploratory/conflicted content -> `0.5`
-- `⚠ 待补充` / unsupported -> `0`
+- provisional `DESIGN_FORK`, partial/exploratory/conflicted, or optional unadopted `AI_SUGGESTION` content -> usually `0.5` for the affected field unless enough downstream specification exists to score the field itself separately
+- unresolved `USER_INPUT_REQUIRED` / `⚠ 待补充` / unsupported -> `0`
 
 Formula:
 
@@ -126,3 +127,5 @@ Include 1-3 evidence bullets. Never label this `market potential`.
 When scoring is shown, include `评估置信度：低 / 中 / 高` or the localized equivalent.
 
 Lower confidence for sparse, contradictory, speculative, poorly attributable, or mixed-idea sources.
+
+A fully specified AI-authored proposal can have high **Design Maturity** but should not be described as validated/approved. Proposal provenance affects confidence/validation language, not whether the design is actually specified enough to prototype.

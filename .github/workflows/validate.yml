@@ -1,0 +1,43 @@
+name: Validate Skill
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: python -m pip install -r tests/requirements.txt
+
+      - name: Run static validation
+        run: python tests/static_validate.py
+
+      - name: Run delivery packaging tests
+        run: python -m unittest tests/test_delivery_scripts.py
+
+      - name: Build installable Skill archive
+        run: python scripts/build_skill_zip.py
+
+      - name: Upload installable archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-idea-forge-skill
+          path: dist/game-idea-forge-skill_v*.zip
+          if-no-files-found: error

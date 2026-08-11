@@ -34,7 +34,7 @@ Rules:
 
 Tracks where the **game/design structure** shown in the image comes from:
 
-- `CONFIRMED` -> `Confirmed Design`
+- `CONFIRMED` -> `Confirmed Design` (includes source-confirmed design and explicitly `CONFIRMED_AI_PROPOSAL` structure)
 - `ADOPTED_AI_CHANGE` -> `Adopted AI Change`
 - `MIXED` -> `Mixed Design Basis`
 - `EXPLORATORY_AI` -> `Exploratory AI Design`

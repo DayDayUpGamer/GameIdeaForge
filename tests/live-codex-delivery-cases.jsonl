@@ -1,0 +1,16 @@
+{"id":"delivery-live-01","title":"Markdown package happy path","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-02","title":"No package for ordinary discussion","requires":["Codex","$game-idea-forge"],"status":"NOT_RUN"}
+{"id":"delivery-live-03","title":"ImageGen failure degradation","requires":["Codex","$game-idea-forge"],"status":"NOT_RUN"}
+{"id":"delivery-live-04","title":"Package gate invalid visual","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-05","title":"Combined Markdown and DOCX","requires":["Codex","$game-idea-forge","DOCX creation/render QA"],"status":"NOT_RUN"}
+{"id":"delivery-live-06","title":"DOCX failure preserves Markdown","requires":["Codex","$game-idea-forge"],"status":"NOT_RUN"}
+{"id":"delivery-live-07","title":"No silent overwrite","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-08","title":"Multi-idea package","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-09","title":"Symlink escape attempt","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-10","title":"Output path protection","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-11","title":"Visual stale validation hash","requires":["Codex","$game-idea-forge","$imagegen","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-12","title":"DOCX stale QA hash","requires":["Codex","$game-idea-forge","DOCX creation/render QA"],"status":"NOT_RUN"}
+{"id":"delivery-live-13","title":"Combined export downgrade contract","requires":["Codex","$game-idea-forge","DOCX creation/render QA"],"status":"NOT_RUN"}
+{"id":"delivery-live-14","title":"Strict metadata schema","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-15","title":"ZIP manifest tamper detection","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}
+{"id":"delivery-live-16","title":"External reuse rights gate","requires":["Codex","$game-idea-forge","filesystem"],"status":"NOT_RUN"}

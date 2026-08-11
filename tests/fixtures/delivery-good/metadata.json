@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "generator": {
+    "skill": "game-idea-forge",
+    "version": "2.2.0"
+  },
+  "run_id": "RUN-001",
+  "export": {
+    "requested_format": "MARKDOWN_PACKAGE",
+    "delivered_formats": [
+      "MARKDOWN_PACKAGE"
+    ]
+  },
+  "artifacts": {
+    "markdown": {
+      "status": "READY",
+      "file": "game-idea.md"
+    },
+    "docx": {
+      "status": "NOT_REQUESTED",
+      "file": null,
+      "qa_status": "NOT_RUN",
+      "qa_sha256": null,
+      "error": null
+    }
+  },
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "name": "Test Idea",
+      "design_status": "SOURCE_CONFIRMED",
+      "visual_assets": [
+        {
+          "id": "IDEA-001-VIS-GAMEPLAY-001",
+          "type": "gameplay_preview",
+          "file": "visuals/IDEA-001-VIS-GAMEPLAY-001_gameplay-preview_v001.png",
+          "generation_status": "GENERATED_BY_IMAGEGEN",
+          "validation_status": "PASS",
+          "validated_sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "delivery_status": "PACKAGED",
+          "reference_status": "ORIGINAL_GENERATED",
+          "rights_basis": null,
+          "source_url": null,
+          "license": null
+        }
+      ]
+    }
+  ]
+}

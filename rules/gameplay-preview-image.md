@@ -48,7 +48,7 @@ The hard gate requires player action, visible feedback, playfield/spatial struct
 
 ## AI-suggestion gameplay
 
-If `Suggest=true` and the AI-proposed gameplay direction coherently satisfies all hard gate requirements, it may be visualized without adoption.
+If `Author=true` or `Suggest=true` and the AI-authored/suggested gameplay direction coherently satisfies all hard gate requirements, it may be visualized without adoption.
 
 Label it:
 

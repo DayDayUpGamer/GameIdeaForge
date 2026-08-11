@@ -62,3 +62,8 @@ FailureReason
 ```
 
 The provenance record is more authoritative than inference from pixels.
+
+
+## Confirmed AI proposal visuals
+
+If AI-authored gameplay/art structure has been explicitly confirmed as `CONFIRMED_AI_PROPOSAL`, its confirmed structural constraints may be treated as `Confirmed Design` for visual design-basis purposes. This still does not convert incidental generated pixels into design facts.

@@ -1,6 +1,6 @@
 # Visualization Gate
 
-Use for AUTO or EXPLICIT visual generation. Game Idea Forge v1.7 targets Codex; original concept images use the built-in `$imagegen` Skill.
+Use for AUTO or EXPLICIT visual generation. Game Idea Forge targets Codex; original concept images use the built-in `$imagegen` Skill.
 
 The visual layer must never make the normalized text design less trustworthy.
 
@@ -25,7 +25,7 @@ If `$imagegen` is unavailable or fails, do not claim generation succeeded. Prese
 
 Gameplay-preview generation uses **hard requirements** plus **soft requirements**. Do not use a simple missing-field count.
 
-### Hard requirements — all must be known/adopted or, for Suggest-mode exploration, coherently defined as AI suggestions
+### Hard requirements — all must be source-supported/adopted or, for Author/Suggest exploration, coherently defined as AI-authored/suggested design
 
 1. **Player Action** — at least one meaningful player-controlled action.
 2. **Visible Feedback** — an observable system response to that action.
@@ -47,7 +47,7 @@ When hard requirements are complete but soft requirements are incomplete, the ga
 
 ## AI-suggestion gameplay path
 
-When `Suggest=true`, an unadopted AI proposal may still produce an **Exploratory Gameplay Visual** if:
+When `Author=true` or `Suggest=true`, an unconfirmed AI-authored/suggested proposal may still produce an **Exploratory Gameplay Visual** if:
 
 - the proposal itself defines all hard requirements coherently;
 - the output is clearly labeled `Design Basis: Exploratory AI Design`;
@@ -58,11 +58,11 @@ This supports visualizing a coherent AI-proposed concept without silently promot
 
 ## Art/theme gate
 
-AUTO art generation requires a source-supported or explicitly adopted formal theme.
+AUTO art generation may use a source-supported/adopted formal theme **or a coherent Author-mode theme**. Author-mode art remains exploratory until confirmed/adopted.
 
 EXPLICIT generation may also render an unadopted AI-proposed theme, but:
 
-- `Suggest=true` if the AI is inventing the direction;
+- `Author=true` for a main authored direction, or `Suggest=true` for optional/new directions;
 - `Adopt=false` unless separately authorized;
 - design/styling status must show the exploratory basis.
 

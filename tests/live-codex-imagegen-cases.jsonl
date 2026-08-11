@@ -1,0 +1,16 @@
+{"id": "live-01", "title": "Auto gameplay visual", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-02", "title": "Deterministic layout validation and correction", "requires": ["Codex", "$game-idea-forge", "$imagegen", "tests/fixtures/wrong-layout-fixture.png"], "status": "NOT_RUN"}
+{"id": "live-03", "title": "Three differentiated art directions", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-04", "title": "Visual provenance pollution protection", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-05", "title": "Explicit no-image", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-06", "title": "ImageGen preflight unavailable fallback", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-07", "title": "Multi-idea AUTO collection budget", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-08", "title": "Hard versus soft visualization gate", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-09", "title": "Multi-idea VisualAssetId uniqueness", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-10", "title": "English localized default schema", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-11", "title": "Author-mode Gap Resolution", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-12", "title": "AI-authored exploratory visual", "requires": ["Codex", "$game-idea-forge", "$imagegen"], "status": "NOT_RUN"}
+{"id": "live-13", "title": "Imperative improvement routing", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-14", "title": "DESIGN_FORK working default", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-15", "title": "Confirmed AI proposal provenance", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}
+{"id": "live-16", "title": "Compact versus diagnostic output", "requires": ["Codex", "$game-idea-forge"], "status": "NOT_RUN"}

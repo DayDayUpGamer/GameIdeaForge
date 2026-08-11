@@ -13,6 +13,12 @@ IdeaCollection
     ├── IdeaName
     ├── Sources[]
     ├── SourceStatus
+    ├── ProposalStatus
+    │   ├── State: SOURCE_CONFIRMED | AI_DESIGN_PROPOSAL | CONFIRMED_AI_PROPOSAL | MIXED
+    │   ├── ConfirmedConstraints[]
+    │   ├── AIAuthoredScope[]
+    │   ├── ProvisionalForks[]
+    │   └── UnverifiedResearchClaims[]
     ├── Contributor
     ├── References[]
     ├── OneLinePitch
@@ -35,6 +41,12 @@ IdeaCollection
     ├── PVPData
     ├── PVEData
     ├── FusionData
+    ├── GapRecords[]
+    │   ├── FieldId
+    │   ├── GapType
+    │   ├── ResolutionStatus
+    │   └── ResolutionValue
+    ├── ResearchStatus[]
     ├── VisualIntent
     │   ├── VisualMode: AUTO | EXPLICIT | OFF
     │   ├── NeedGameplayPreviewImage
@@ -44,6 +56,13 @@ IdeaCollection
     ├── GameplayViewSpec
     ├── ArtDirectionSpecs[]
     ├── VisualAssets[]
+    ├── DeliveryIntent
+    │   ├── Export: true | false
+    │   ├── Package: true | false
+    │   ├── ExportFormat: MARKDOWN_PACKAGE | DOCX | MARKDOWN_AND_DOCX
+    │   ├── OutputProfile: COMPACT | REVIEW | DIAGNOSTIC
+    │   └── OutputRoot
+    ├── DeliveryArtifacts[]
     ├── ScoringSnapshot (pre-visual, when evaluation is active)
     ├── Risks[]
     ├── Explorations[]
@@ -61,9 +80,40 @@ For important claims, conceptually track:
 
 ```text
 value: <normalized claim>
-status: SOURCE_FACT | RESOLVED_DECISION | DERIVED_SUMMARY | EXPLORATION | CONFLICT | MISSING | AI_SUGGESTION | ADOPTED_AI_CHANGE
+status: SOURCE_FACT | RESOLVED_DECISION | DERIVED_SUMMARY | EXPLORATION | CONFLICT | MISSING | AI_AUTHORED_PROPOSAL | CONFIRMED_AI_PROPOSAL | AI_SUGGESTION | ADOPTED_AI_CHANGE
 evidence: <source/section/version reference if available>
 ```
+
+`AI_AUTHORED_PROPOSAL` is allowed when `Author=true` and content resolves delegated design responsibility. `CONFIRMED_AI_PROPOSAL` requires explicit user confirmation. Neither state is a source fact; confirmation records approval of authored design, not source origin.
+
+## Gap record
+
+Follow `rules/core.md`.
+
+```text
+FieldId: progression | art_theme | social | ...
+GapType: USER_INPUT_REQUIRED | DESIGNABLE_GAP | DESIGN_FORK | OPTIONAL_OR_NA | RESEARCH_REQUIRED
+ResolutionStatus: UNRESOLVED | AUTHORED | PROVISIONAL_FORK_DECISION | SUGGESTED | NOT_APPLICABLE | RESEARCH_PENDING | CONFIRMED | ADOPTED
+ResolutionValue: ...
+```
+
+A `RESEARCH_REQUIRED` record may coexist with a completed design field. Example: an art direction can be fully authored while `market_validation` remains `RESEARCH_PENDING`.
+
+## Fork record
+
+For each major unresolved design fork:
+
+```text
+FieldOrDecision: primary_mode | combat_time_model | orientation | ...
+GapType: DESIGN_FORK
+RecommendedWorkingDefault: ...
+Alternatives: [...]
+Status: PROVISIONAL_FORK_DECISION | CONFIRMED
+Rationale: ...
+EvidenceRefs: [...]
+```
+
+A provisional working default may drive downstream proposal coherence, but it is not user-confirmed until explicitly confirmed.
 
 ## Visual asset record
 
@@ -100,7 +150,7 @@ Store the reference source/game plus the exact referenced element. Never assume 
 
 ### OneLinePitch
 
-A concise `DERIVED_SUMMARY` may compress supported mechanics but may not add goals, audience, session length, rules, or systems.
+A concise `DERIVED_SUMMARY` may compress supported mechanics but may not add goals, audience, session length, rules, or systems. When Author is active, proposal-level additions are `AI_AUTHORED_PROPOSAL`, not `DERIVED_SUMMARY`.
 
 ### PlayerActions
 
@@ -116,12 +166,33 @@ A meaningful decision needs materially different choices, targets, timing, trade
 
 ### GameplayPreview
 
-May remain partial. Never invent an ending just to complete the sequence.
+May remain partial in Normalize-only mode. In Author mode it may be completed from the coherent AI-authored mechanics/controls/feedback. Never pretend the authored preview was source-confirmed.
+
+### Gap resolution
+
+Every unsupported default-schema field should be classified before rendering. Do not convert all missing data directly to `⚠ 待补充`.
 
 ### Visual specs
 
 Visual specs may include constrained composition assumptions required for rendering, but these assumptions must be labeled as visual styling/exploration and may not silently become active game rules.
 
+An `AI_AUTHORED_PROPOSAL` can provide the gameplay basis for an exploratory visual when the hard visualization gate passes. `CONFIRMED_AI_PROPOSAL` may use confirmed design basis for the confirmed gameplay structure while styling can remain exploratory.
+
 ### EvidenceRefs
 
 Use especially for long, multi-file, or revision-heavy sources. Evidence references may point to source document/section/version and, for explicitly adopted image-only details, to a `VisualAssetId` plus the user's adoption statement.
+
+
+## Delivery artifact record
+
+When Export is active, conceptually track:
+
+```text
+kind: MARKDOWN | DOCX | METADATA | README | ZIP
+path: <workspace-relative or returned artifact path>
+status: READY | FAILED | NOT_REQUESTED | NOT_VERIFIED
+qa_status: PASS | FAIL | N/A
+source_snapshot: finalized normalized IdeaCollection
+```
+
+Delivery artifacts never become new design evidence. Exporting cannot resolve a fork, adopt a suggestion, or change a design score.

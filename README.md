@@ -2,11 +2,11 @@
 
 Turn raw game ideas into structured, review-ready concepts while preserving source provenance and the boundary between source material, AI suggestions, and generated visuals.
 
-**v1.7 adds Visual Reliability for Codex:** when the default collection schema has enough gameplay information, Game Idea Forge automatically generates one gameplay-preview image with Codex `$imagegen`; when a formal art/theme direction is confirmed or adopted, it can also automatically generate one art/theme image.
+**v2.2 hardens Export & Delivery integrity for Codex:** the established Gap Resolution, Author, workflow-stability, and Visual Reliability layers now produce portable Markdown/optional DOCX artifacts and validated ZIP deliveries.
 
 - GitHub account: `DayDayUpGamer`
 - Repository: https://github.com/DayDayUpGamer/GameIdeaForge
-- Latest v1.7.0 Skill download: https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v1.7.0/game-idea-forge-skill_v1.7.zip
+- Latest v2.2.0 Skill download: https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v2.2.0/game-idea-forge-skill_v2.2.zip
 - Runtime target: **Codex**
 - Visual renderer: Codex built-in **`$imagegen`** Skill
 
@@ -14,11 +14,11 @@ Turn raw game ideas into structured, review-ready concepts while preserving sour
 
 **Official repository / 官方仓库:** https://github.com/DayDayUpGamer/GameIdeaForge
 
-**Direct Skill download / Skill 直接下载:** https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v1.7.0/game-idea-forge-skill_v1.7.zip
+**Direct Skill download / Skill 直接下载:** https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v2.2.0/game-idea-forge-skill_v2.2.zip
 
-> Prefer the standalone release asset `game-idea-forge-skill_v1.7.zip`. Do **not** use GitHub's auto-generated `Source code (zip)` as the Skill package.
+> Prefer the standalone release asset `game-idea-forge-skill_v2.2.zip`. Do **not** use GitHub's auto-generated `Source code (zip)` as the Skill package.
 >
-> 推荐使用 Release 中独立提供的 `game-idea-forge-skill_v1.7.zip`。**不要**把 GitHub 自动生成的 `Source code (zip)` 当作 Skill 安装包。
+> 推荐使用 Release 中独立提供的 `game-idea-forge-skill_v2.2.zip`。**不要**把 GitHub 自动生成的 `Source code (zip)` 当作 Skill 安装包。
 
 ### English — ask Codex to install it
 
@@ -26,7 +26,7 @@ Paste into Codex:
 
 ```text
 Use $skill-installer to install Game Idea Forge as a user-level Skill from:
-https://github.com/DayDayUpGamer/GameIdeaForge/tree/v1.7.0
+https://github.com/DayDayUpGamer/GameIdeaForge/tree/v2.2.0
 
 Requirements:
 1. Install the Skill as `game-idea-forge`.
@@ -54,7 +54,7 @@ $HOME/.agents/skills/game-idea-forge/SKILL.md
 
 ```text
 使用 $skill-installer，把 Game Idea Forge 作为用户级 Skill 安装：
-https://github.com/DayDayUpGamer/GameIdeaForge/tree/v1.7.0
+https://github.com/DayDayUpGamer/GameIdeaForge/tree/v2.2.0
 
 要求：
 1. Skill 名称必须为 game-idea-forge。
@@ -81,45 +81,84 @@ $HOME/.agents/skills/game-idea-forge/SKILL.md
 ```bash
 python -m pip install -r tests/requirements.txt
 python tests/static_validate.py
+python -B -m unittest tests/test_delivery_scripts.py
 python scripts/build_skill_zip.py
 ```
 
 The builder derives the release filename from `VERSION` and packages only `manifest.txt` entries.
 
-## v1.7 highlights — Visual Reliability
+## v2.2 highlights — Delivery Integrity
 
-- Gameplay visualization gate now uses **hard requirements**: Player Action, Visible Feedback, Playfield/Spatial Structure, and Key Gameplay Entities.
-- Missing camera, palette, material, or other soft composition details may remain exploratory without becoming design facts.
-- Multi-idea AUTO generation has a **collection-level budget**: max 3 ImageGen calls for a multi-idea normal request; AUTO does not batch-generate art themes for every idea.
-- Visual asset IDs are collection-unique, e.g. `IDEA-001-VIS-GAMEPLAY-001` and `IDEA-002-VIS-GAMEPLAY-001`.
-- `Generation Status` and **`Validation Status`** are separate. An ImageGen result is not ready/compliant until validation passes.
-- Coherent unadopted AI gameplay suggestions can render as **Exploratory AI Design** without becoming adopted design.
-- Evaluate-only and Compare tasks perform visual eligibility analysis but do not automatically invoke ImageGen unless visuals are explicitly requested.
-- Design scores are frozen from a **pre-visual normalized snapshot**. Generated image polish cannot raise Collection Completeness, Design Maturity, Core Gameplay Potential, or Prototype Readiness.
-- ImageGen now has an explicit dependency preflight and `IMAGEGEN_UNAVAILABLE` fallback.
-- The default schema uses stable canonical field IDs with **Chinese/English localized labels**.
-- Live eval now includes a deterministic wrong-layout fixture instead of repeatedly generating until a failure happens.
-- External web/image references remain explicit-only through **ReferenceResearch**.
+- Delivery source/output paths are symlink-safe and cannot write back into the installed Skill/repository.
+- Visual and DOCX QA states are bound to exact file SHA-256 values; changed files invalidate prior PASS status.
+- `metadata.json` uses a strict versioned schema (`schema_version: 1`) at `schemas/delivery-metadata.schema.json` plus a matching stdlib runtime validator.
+- Package uses a strict allowlist and `PASS + PACKAGED` visual contract; reference-only/non-PASS files cannot leak into the ZIP.
+- DOCX receives OOXML structure, external-relationship, macro/embedding, member-count, size, and compression-ratio checks in addition to mandatory visual QA.
+- Packaging uses a staging snapshot, regenerates `MANIFEST.sha256`, then verifies manifest hashes from the finished ZIP bytes.
+- Default delivery budgets: 100 MB/file, 500 MB/package, 100 packaged visuals.
+- Delivery adversarial tests cover symlinks, stale QA hashes, fake images/DOCX, output path protection, schema drift, strict whitelist, and manifest tampering.
+
+### Existing Export & Delivery behavior retained
+
+
+- New **Export** and **Package** operations complete the workflow from design to portable delivery.
+- Default final artifact is a self-contained **Markdown + PASS images + metadata + README** package, then ZIP.
+- Optional **DOCX** export is supported; Word is a renderer of the same finalized normalized IdeaCollection, not a separate source of truth.
+- DOCX may be marked ready only after render-and-visual-inspection QA succeeds.
+- `scripts/package_delivery.py` validates broken image links, non-PASS formal visuals, unsafe/absolute image paths, duplicate visual IDs, cache/debug files, and ZIP overwrite/integrity.
+- ImageGen failure does not block a valid text delivery; unavailable/noncompliant visuals stay as status records instead of broken images.
+- `/idea-export` provides the standard Finalize → Export(MARKDOWN_PACKAGE) → Package workflow.
+- Existing workflow-stability behavior remains intact: DESIGN_FORK, CONFIRMED_AI_PROPOSAL, Gap Resolution, compact output, and Codex `$imagegen` visual reliability.
 
 ## Typical prompts
 
-- `整理这个创意` — default schema; suitable gameplay visuals are generated automatically.
+- `整理这个创意` — source-preserving normalization; suitable confirmed visuals may be generated automatically.
+- `根据这些条件设计一个完整游戏创意` — Author mode fills designable gaps as an AI Design Proposal.
+- `把这个想法补全成完整方案` — Author mode.
 - `整理这个创意，但不要生成图片`
 - `检查、优化后输出终稿`
 - `给3个不同美术方向并分别生成图片` — Suggest + Visualize, not Adopt.
 - `从网络找视觉参考，再生成原创主题图` — ReferenceResearch + Visualize.
 - `把这个创意整理成可评审的图文 Pitch Pack`
+- `输出最终方案并打包` — Markdown package + PASS visuals + metadata + ZIP.
+- `导出Word文档` — optional DOCX renderer.
+- `Word和Markdown都要并打包` — combined delivery.
 
 Aliases:
 
 - `/idea-format`
+- `/idea-author`
 - `/idea-check`
-- `/idea-improve`
+- `/idea-improve` — apply improvements to the active design
+- `/idea-suggest` — suggestions only, no adoption
 - `/idea-final`
 - `/idea-compare`
 - `/idea-visualize`
 - `/idea-pitch-pack`
 - `/idea-reference-research`
+- `/idea-export`
+
+## Gap Resolution behavior
+
+Game Idea Forge does not treat every unspecified field the same:
+
+```text
+Unresolved field
+↓
+USER_INPUT_REQUIRED ──> ⚠ 待补充
+DESIGNABLE_GAP ──────> Author/Suggest creates a concrete design proposal
+DESIGN_FORK ──────────> provisional recommended branch + alternatives; pending confirmation
+OPTIONAL_OR_NA ──────> explicit N/A / not-in-MVP scope decision
+RESEARCH_REQUIRED ───> design hypothesis may exist, but validation stays pending
+```
+
+Example: if the user asks for a complete mobile RTS concept, Game Idea Forge should design a scoped progression system, art direction, social MVP boundary, controls, victory condition, and gameplay preview rather than returning `⚠ 待补充` for each of those fields. Contributor identity can still remain `⚠ 待补充`.
+
+## Output profiles
+
+- **COMPACT** — default usable concept document; hides internal gap/provenance enums unless necessary.
+- **REVIEW** — adds risks, scoring, overlays, and prototype-readiness findings.
+- **DIAGNOSTIC** — explicit Skill/provenance debugging only.
 
 ## Auto Visual behavior
 
@@ -130,10 +169,10 @@ Normalize
 ↓
 Hard gameplay gate + task/budget policy pass? ── yes ──> $imagegen -> IDEA-001-VIS-GAMEPLAY-001
 ↓
-Confirmed/adopted formal theme + eligible task/budget? ── yes ──> $imagegen -> IDEA-001-VIS-ART-001
+Confirmed/adopted or Author-mode theme + eligible task/budget? ── yes ──> $imagegen -> IDEA-001-VIS-ART-001
 ```
 
-If any gameplay hard requirement is missing, the Skill keeps the text result and reports the missing hard input rather than inventing rules. Soft composition gaps may remain exploratory.
+If a gameplay hard requirement is still unresolved **after the authorized design operations run**, the Skill keeps the text result and reports the gap rather than inventing it outside Author/Suggest scope. Soft composition gaps may remain exploratory.
 
 Explicit `不要生成图片` switches VisualMode to `OFF`.
 
@@ -174,6 +213,51 @@ When a generated image remains materially wrong after the correction budget, it 
 
 External web/image research is never automatic. It runs only when the user explicitly requests references/research. Search results remain reference-only unless reuse rights are actually verified.
 
+## Export & delivery
+
+Game Idea Forge v2.2 separates **design**, **visualization**, and **delivery**:
+
+```text
+Think / Review / Author
+↓
+ImageGen visuals + validation
+↓
+Finalize
+↓
+Export
+↓
+Package ZIP
+```
+
+Default `/idea-export` output:
+
+```text
+game-idea-forge-output/<RunId>/
+├── game-idea.md
+├── visuals/                 # PASS reusable assets when available
+├── metadata.json
+└── README.md
+```
+
+The final ZIP contains that single delivery directory. Markdown image paths are package-relative and may reference only assets with `Validation Status = PASS`.
+
+Optional formats:
+
+- `MARKDOWN_PACKAGE` — default;
+- `DOCX` — Word only, when explicitly requested;
+- `MARKDOWN_AND_DOCX` — both renderers in one delivery.
+
+DOCX is never considered ready until the document is rendered and visually inspected. If Word rendering/QA is unavailable, Game Idea Forge must report the DOCX as unavailable/not verified rather than pretending it succeeded.
+
+Package validation:
+
+```bash
+python scripts/package_delivery.py --source <delivery-dir> --validate-only
+python scripts/package_delivery.py --source <delivery-dir> --output <delivery.zip>
+```
+
+Ordinary `整理/检查/优化` conversation does **not** create ZIP files unless the user requests export/delivery.
+
 ## Selected repository structure
 
 ```text
@@ -184,22 +268,26 @@ game-idea-forge/
 ├── schemas/
 ├── overlays/
 ├── rules/
+│   ├── core.md
 │   ├── auto-visual-policy.md
-│   ├── visual-status.md
-│   ├── visual-provenance.md
-│   ├── visualization-gate.md
 │   ├── imagegen-execution.md
-│   ├── gameplay-preview-image.md
-│   ├── art-theme-image.md
-│   └── reference-image-policy.md
+│   ├── export-policy.md
+│   ├── package-policy.md
+│   └── docx-export.md
+├── exports/
+│   ├── markdown-package.md
+│   └── docx.md
 ├── visuals/visual-pack.md
 ├── examples/
 ├── tests/
 │   ├── acceptance-cases.md
-│   ├── acceptance-cases.jsonl
 │   ├── live-codex-imagegen-eval.md
+│   ├── live-codex-delivery-eval.md
+│   ├── test_delivery_scripts.py
 │   └── static_validate.py
-└── scripts/build_skill_zip.py
+└── scripts/
+    ├── build_skill_zip.py
+    └── package_delivery.py
 ```
 
 ## Validation and eval status
@@ -210,7 +298,7 @@ python tests/static_validate.py
 
 Static validation checks package structure, current-version consistency, resource references, visual-policy invariants, manifest integrity, and repository hygiene.
 
-`tests/acceptance-cases.*` are behavioral specifications. `tests/live-codex-imagegen-eval.md` defines real Codex + `$imagegen` scenarios that should be run in an installed Codex environment before declaring cross-Skill behavior fully validated.
+`tests/acceptance-cases.*` are behavioral specifications. `tests/live-codex-imagegen-eval.md` defines real Codex + `$imagegen` scenarios. `tests/live-codex-delivery-eval.md` covers actual filesystem export/package and optional DOCX workflows. These live protocols should be run in an installed Codex environment before declaring end-to-end behavior fully validated.
 
 The repository does **not** claim live Codex/ImageGen tests were executed by static CI.
 

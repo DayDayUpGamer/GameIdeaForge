@@ -1,6 +1,6 @@
 # Auto Visual Policy
 
-Game Idea Forge v1.7 targets Codex. Visual generation is a presentation layer that can run automatically for the default collection schema without changing design provenance.
+Game Idea Forge targets Codex. Visual generation is a presentation layer that can run automatically for the default collection schema without changing design provenance.
 
 ## Visual mode
 
@@ -28,11 +28,11 @@ This keeps analytical review fast while preserving automatic visual support for 
 When rendering is permitted under AUTO:
 
 1. **Gameplay Preview** — attempt one gameplay-preview asset when the hard gameplay gate passes.
-2. **AI-suggestion gameplay** — when `Suggest=true`, a coherent unadopted AI gameplay proposal may also render as `Exploratory AI Design`; generation never implies adoption.
+2. **AI-authored / AI-suggestion gameplay** — when `Author=true` or `Suggest=true`, a coherent unconfirmed AI gameplay proposal may render as `Exploratory AI Design`; generation never implies adoption.
 3. **Art / Theme** — attempt one art/theme asset only when the formal `可市场化的主题（美术）` / `Art / Market Theme` field contains a source-supported or explicitly adopted theme and the art/theme gate passes.
 4. **Multi-idea collections** — obey the collection-level budget in `rules/imagegen-execution.md`; do not automatically generate art/theme images for every idea.
 5. **External References** — never search the web automatically. `ReferenceResearch` must be explicitly requested.
-6. **AI-proposed themes** — do not auto-generate an unadopted AI-proposed theme during plain normalization. It may be generated when the user requested visual exploration / suggestions / Pitch Pack.
+6. **AI-authored / AI-proposed themes** — plain Normalize-only must not invent/generate a theme. When `Author=true`, a coherent authored theme may AUTO-render as exploratory art when task/budget policy permits. Optional Suggest-only themes remain exploratory and normally require explicit visual exploration/Pitch Pack.
 
 If a gate does not pass, keep the text deliverable and mark the visual as `Insufficient Information` only when the missing visual would otherwise be expected.
 
