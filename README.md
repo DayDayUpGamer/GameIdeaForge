@@ -2,14 +2,119 @@
 
 Turn raw game ideas into structured, review-ready concepts while preserving source provenance, design decisions, and the boundary between source material and AI suggestions.
 
+- GitHub account: `DayDayUpGamer`
+- Repository: https://github.com/DayDayUpGamer/GameIdeaForge
+- Latest v1.4.0 Skill download: https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v1.4.0/game-idea-forge-skill_v1.4.zip
+
+
+## Installation / 安装
+
+**Official repository / 官方仓库:** https://github.com/DayDayUpGamer/GameIdeaForge
+
+**Direct Skill download / Skill 直接下载:** https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v1.4.0/game-idea-forge-skill_v1.4.zip
+
+> Prefer the standalone release asset `game-idea-forge-skill_v1.4.zip`. Do **not** use GitHub's auto-generated `Source code (zip)` as the Skill package.
+>
+> 推荐使用 Release 中独立提供的 `game-idea-forge-skill_v1.4.zip`。**不要**把 GitHub 自动生成的 `Source code (zip)` 当作 Skill 安装包。
+
+### English
+
+#### Recommended: ask Codex to install it
+
+Codex supports local Skills and provides the built-in `$skill-installer`. It can also be prompted to download a Skill from another repository. Paste the following into Codex:
+
+```text
+Use $skill-installer to install Game Idea Forge as a user-level Skill from:
+https://github.com/DayDayUpGamer/GameIdeaForge/tree/v1.4.0
+
+Requirements:
+1. Install the Skill as `game-idea-forge`.
+2. Keep `SKILL.md` together with all referenced schemas, overlays, rules, examples, and other manifest files.
+3. If an existing installation is found, check its version before replacing it.
+4. Verify that Codex can discover the installed Skill.
+5. If it is not visible immediately, tell me to restart Codex.
+```
+
+After installation, you can invoke it explicitly in Codex with:
+
+```text
+Use $game-idea-forge to normalize and review these game ideas.
+```
+
+Codex may also invoke the Skill automatically when a request matches the Skill description.
+
+#### Manual local installation
+
+1. Download the release asset `game-idea-forge-skill_v1.4.zip`.
+2. Extract the included `game-idea-forge/` folder into your user Skill directory:
+
+```text
+$HOME/.agents/skills/
+```
+
+The result should look like:
+
+```text
+$HOME/.agents/skills/game-idea-forge/SKILL.md
+```
+
+Codex detects newly installed Skills automatically. If the Skill does not appear, restart Codex.
+
+### 中文
+
+#### 推荐：直接让 Codex AI 安装
+
+Codex 支持本地 Skills，并内置 `$skill-installer`。它也可以根据提示从其他 GitHub 仓库下载 Skill。把下面内容粘贴给 Codex：
+
+```text
+使用 $skill-installer，把 Game Idea Forge 作为用户级 Skill 安装：
+https://github.com/DayDayUpGamer/GameIdeaForge/tree/v1.4.0
+
+要求：
+1. Skill 名称必须为 game-idea-forge。
+2. 保留 SKILL.md 以及它引用的 schemas、overlays、rules、examples 和 manifest 中的其他文件。
+3. 如果已经安装旧版本，先检查版本，再决定是否替换。
+4. 安装完成后验证 Codex 是否能够发现这个 Skill。
+5. 如果没有立即出现，告诉我需要重新启动 Codex。
+```
+
+安装后，可以在 Codex 中显式调用：
+
+```text
+使用 $game-idea-forge 整理并检查下面这些游戏创意。
+```
+
+当用户请求与 Skill 的 `description` 匹配时，Codex 也可以自动选择这个 Skill。
+
+#### 手动本地安装
+
+1. 下载 Release 中的 `game-idea-forge-skill_v1.4.zip`。
+2. 解压后，把其中的 `game-idea-forge/` 目录放入用户级 Skill 目录：
+
+```text
+$HOME/.agents/skills/
+```
+
+最终目录应为：
+
+```text
+$HOME/.agents/skills/game-idea-forge/SKILL.md
+```
+
+Codex 会自动检测新安装的 Skill；如果没有显示，重新启动 Codex。
+
+### ChatGPT
+
+ChatGPT and Codex both support Skills, but product UI and workspace availability can change. For current product-specific installation and management steps, refer to the official OpenAI Skills documentation and `docs/INSTALL.md`.
+
+ChatGPT 与 Codex 都支持 Skills，但具体 UI 和工作区权限可能变化。关于 ChatGPT 当前的安装和管理方式，请以 OpenAI 官方 Skills 文档以及 `docs/INSTALL.md` 为准。
+
+Official OpenAI documentation / OpenAI 官方文档:
+
+- https://learn.chatgpt.com/docs/build-skills
+- https://learn.chatgpt.com/docs/skills-and-plugins
 
 ## Quick start
-
-### Install in ChatGPT
-
-For installation, prefer the release asset `game-idea-forge-skill.zip` rather than GitHub's auto-generated source archive. The release asset contains only the installable Skill files.
-
-Current ChatGPT documentation describes uploading a Skill from **Plugins -> Skills -> Create -> Upload from your computer**. Availability can depend on plan and workspace permissions. See `docs/INSTALL.md` for details.
 
 ### Validate the repository
 
@@ -21,7 +126,7 @@ python tests/static_validate.py
 ### Build the installable Skill ZIP
 
 ```bash
-python scripts/build_skill_zip.py --output dist/game-idea-forge-skill.zip
+python scripts/build_skill_zip.py --output dist/game-idea-forge-skill_v1.4.zip
 ```
 
 The builder packages only files listed in `manifest.txt`. Repository-only files such as `.github/`, tests, contribution guidelines, and release docs are intentionally excluded.

@@ -25,7 +25,7 @@ python tests/static_validate.py
 6. Build the installable Skill archive and inspect it:
 
 ```bash
-python scripts/build_skill_zip.py --output dist/game-idea-forge-skill.zip
+python scripts/build_skill_zip.py --output dist/game-idea-forge-skill_v1.4.zip
 ```
 
 ## What makes a good change

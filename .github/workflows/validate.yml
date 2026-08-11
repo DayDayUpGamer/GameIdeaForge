@@ -27,11 +27,11 @@ jobs:
         run: python tests/static_validate.py
 
       - name: Build installable Skill archive
-        run: python scripts/build_skill_zip.py --output dist/game-idea-forge-skill.zip
+        run: python scripts/build_skill_zip.py --output dist/game-idea-forge-skill_v1.4.zip
 
       - name: Upload installable archive
         uses: actions/upload-artifact@v4
         with:
           name: game-idea-forge-skill
-          path: dist/game-idea-forge-skill.zip
+          path: dist/game-idea-forge-skill_v1.4.zip
           if-no-files-found: error

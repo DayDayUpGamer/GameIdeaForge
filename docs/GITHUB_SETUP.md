@@ -59,10 +59,10 @@ GitHub may treat a code of conduct selected through its built-in template flow d
 ## First release
 
 1. Run repository validation.
-2. Build `dist/game-idea-forge-skill.zip`.
+2. Build `dist/game-idea-forge-skill_v1.4.zip`.
 3. Tag the commit with the version in `VERSION` (for example `v1.4.0`).
 4. Create a GitHub Release for that tag.
-5. Attach `game-idea-forge-skill.zip` as the preferred installation artifact.
+5. Attach `game-idea-forge-skill_v1.4.zip` as the preferred installation artifact.
 6. Do not tell users to install GitHub's auto-generated Source code ZIP as the preferred Skill package.
 
 ## After publishing

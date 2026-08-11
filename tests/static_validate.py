@@ -174,9 +174,15 @@ if 'MIT License' not in license_text or 'Permission is hereby granted' not in li
 readme = (ROOT / 'README.md').read_text(encoding='utf-8') if (ROOT / 'README.md').exists() else ''
 if not readme.startswith('# Game Idea Forge\n'):
     errors.append('README.md must start with the display name Game Idea Forge')
-for phrase in ['game-idea-forge-skill.zip', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE']:
+for phrase in ['game-idea-forge-skill_v1.4.zip', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE', 'DayDayUpGamer/GameIdeaForge']:
     if phrase not in readme:
         errors.append(f'README.md missing public-repository guidance: {phrase}')
+if 'https://github.com/DayDayUpGamer/GameIdeaForge/releases/download/v1.4.0/game-idea-forge-skill_v1.4.zip' not in readme:
+    errors.append('README.md missing official v1.4.0 Skill download URL')
+owner_placeholder = '<' + ''.join(chr(c) for c in (79, 87, 78, 69, 82)) + '>'
+name_placeholder = 'YOUR' + '_NAME'
+if owner_placeholder in readme or name_placeholder in readme:
+    errors.append('README.md contains an unresolved GitHub account placeholder')
 
 for path in ROOT.rglob('*'):
     if path.is_file() and path.suffix in {'.md', '.txt', '.jsonl', '.yml', '.yaml'}:

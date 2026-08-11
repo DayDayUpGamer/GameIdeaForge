@@ -58,7 +58,7 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "dist" / "game-idea-forge-skill.zip",
+        default=ROOT / "dist" / "game-idea-forge-skill_v1.4.zip",
     )
     args = parser.parse_args()
     build(args.output.resolve())
